@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Syed Usaid — Resume & Biodata</title>
+  <meta name="description" content="Syed Usaid — Resume and biodata single-file website (Home • Resume • Biodata)" />
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#2563eb; --muted:#6b7280; --glass: rgba(255,255,255,0.6);
+      --radius:12px; --container:960px; --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#f8fafc 0%,var(--bg) 100%);color:#0f172a;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:18px;}
+    header.site{
+      display:flex;gap:16px;align-items:center;padding:12px 18px;background:var(--card);
+      border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .avatar{
+      width:64px;height:64px;border-radius:10px;object-fit:cover;
+      background:linear-gradient(45deg,#c7d2fe,#fef08a);display:inline-block
+    }
+    .title{font-size:18px;font-weight:700;margin:0}
+    .subtitle{font-size:13px;color:var(--muted);margin:0}
+    nav.main{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+    nav.main a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--accent);font-weight:600;border:1px solid transparent}
+    nav.main a.active{background:linear-gradient(90deg,rgba(37,99,235,0.08),rgba(37,99,235,0.02));border-color:rgba(37,99,235,0.12)}
+    main.container{margin-top:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+    /* left column (content) */
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+    .hero{display:flex;gap:16px;align-items:center}
+    .hero .intro h2{margin:0;font-size:20px}
+    .hero .intro p{margin:6px 0;color:var(--muted)}
+    .ctas{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,0.12)}
+    .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+    .pill{background:#eef2ff;padding:8px;border-radius:10px;font-size:13px;text-align:center}
+    /* resume / biodata sections */
+    section.page{display:none}
+    section.page.active{display:block}
+    .resume .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .muted{color:var(--muted);font-size:13px}
+    .job{padding:10px;border-radius:10px;border:1px solid #f1f5f9;margin:8px 0}
+    .job h4{margin:0 0 6px 0;font-size:15px}
+    .job .meta{font-size:13px;color:var(--muted)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .skill{background:#f1f5f9;padding:6px 8px;border-radius:8px;font-size:13px}
+    /* right column (sidebar) */
+    aside.sidebar{position:sticky;top:18px;height:fit-content}
+    .info-list{list-style:none;padding:0;margin:0}
+    .info-list li{padding:8px 0;border-bottom:1px dashed #eef2ff;color:var(--muted);font-size:14px}
+    .avatar-lg{
+      width:120px;height:120px;border-radius:12px;object-fit:cover;display:block;margin:0 auto 8px;
+      background:linear-gradient(45deg,#fde68a,#bfdbfe);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f172a;font-size:32px;
+    }
+    .center{text-align:center}
+    .table{width:100%;border-collapse:collapse}
+    .table td{padding:6px;border-bottom:1px dashed #f1f5f9}
+    /* collapsible */
+    .collapse{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;border:1px solid #f1f5f9;background:linear-gradient(180deg,#fff,#fbfdff)}
+    .small{font-size:13px;color:var(--muted)}
+    /* print styling */
+    @media print{
+      body{background:#fff}
+      nav.main, .ctas, .highlights, .btn, .collapse {display:none}
+      header.site, aside.sidebar{box-shadow:none;border:none}
+      main.container{grid-template-columns:1fr}
+      .card{box-shadow:none;border:none}
+    }
+    /* responsive */
+    @media (max-width:920px){
+      main.container{grid-template-columns:1fr; padding-bottom: 30px}
+      aside.sidebar{position:static}
+      header.site{flex-direction:column;align-items:flex-start;gap:8px}
+      .avatar{width:56px;height:56px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header class="site" role="banner">
+      <div class="brand" aria-hidden="false">
+        <div class="avatar" id="avatar" title="Replace with your photo"></div>
+        <div>
+          <p class="title" id="nameText">Syed Usaid</p>
+          <p class="subtitle" id="tagline">Web Developer • Open to opportunities</p>
+        </div>
+      </div>
+
+      <nav class="main" role="navigation" aria-label="Main navigation">
+        <a href="#home" id="link-home" class="active">Home</a>
+        <a href="#resume" id="link-resume">Resume</a>
+        <a href="#biodata" id="link-biodata">Biodata</a>
+        <button class="btn ghost" id="printBtn" title="Print or Save as PDF">Print</button>
+      </nav>
+    </header>
+
+    <main class="container" role="main">
+      <!-- left: content -->
+      <div>
+        <!-- HOME -->
+        <section id="home" class="page active" aria-labelledby="homeHeading">
+          <div class="card hero" role="region" aria-label="Intro">
+            <div style="flex:1">
+              <div class="intro">
+                <h2 id="homeHeading">Hello — I'm <span id="nameInline">Syed Usaid</span></h2>
+                <p class="muted">I build accessible, responsive web apps. I enjoy turning complex problems into simple, beautiful interfaces.</p>
+              </div>
+              <div class="ctas">
+                <a class="btn" href="#resume">View Resume</a>
+                <a class="btn ghost" href="#biodata">View Biodata</a>
+                <button class="btn" id="copyEmail">Copy Email</button>
+              </div>
+            </div>
+            <div style="width:220px;text-align:right">
+              <div class="pill">3+ yrs experience</div>
+              <div style="height:8px"></div>
+              <div class="pill">Open to remote</div>
+              <div style="height:8px"></div>
+              <div class="pill">Based in India</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px" aria-label="Highlights">
+            <h3 style="margin-top:0">Highlights</h3>
+            <div class="highlights">
+              <div><strong>React</strong><div class="small muted">SPA & component architecture</div></div>
+              <div><strong>Node.js</strong><div class="small muted">APIs & tooling</div></div>
+              <div><strong>Performance</strong><div class="small muted">Optimization & profiling</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESUME -->
+        <section id="resume" class="page" aria-labelledby="resumeHeading">
+          <div class="card resume" role="region" aria-label="Resume">
+            <div class="section-head">
+              <div>
+                <h2 id="resumeHeading" style="margin:0">Resume</h2>
+                <p class="muted">Compact resume — professional summary, experience, education, skills, projects.</p>
+              </div>
+              <div>
+                <button class="btn" id="downloadHTML">Download HTML</button>
+                <button class="btn ghost" id="printResume">Print / Save PDF</button>
+              </div>
+            </div>
+
+            <section style="margin-top:12px">
+              <h3 style="margin-bottom:6px">Professional summary</h3>
+              <p class="muted">Frontend-focused web developer with strong JavaScript fundamentals, experience building production React apps and RESTful APIs. Comfortable across the stack and with deploying to cloud platforms.</p>
+            </section>
+
+            <section style="margin-top:12px">
+              <h3>Experience</h3>
+
+              <div class="job">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                  <div>
+                    <h4>Frontend Developer — Acme Corp</h4>
+                    <div class="meta muted">Jan 2022 — Present • Bangalore, India</div>
+                  </div>
+                  <button class="collapse small" data-target="job1" aria-expanded="false">Show details ▾</button>
+                </div>
+                <div id="job1" style="display:none;margin-top:8px" class="small">
+                  <ul>
+                    <li>Built a React dashboard used by 10k+ customers; introduced code-splitting and lazy loading.</li>
+                    <li>Reduced bundle size by 40% and improved lighthouse performance scores.</li>
+                    <li>Led front-end mentoring for 3 new hires.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="job">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                  <div>
+                    <h4>Full-Stack Intern — DevStudio</h4>
+                    <div class="meta muted">May 2021 — Dec 2021 • Remote</div>
+                  </div>
+                  <button class="collapse small" data-target="job2" aria-expanded="false">Show details ▾</button>
+                </div>
+                <div id="job2" style="display:none;margin-top:8px" class="small">
+                  <ul>
+                    <li>Implemented REST endpoints in Node/Express and integrated payment flow.</li>
+                    <li>Wrote unit tests and improved CI pipeline.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </section>
+
+            <section style="margin-top:12px">
+              <h3>Education</h3>
+              <p class="muted">B.E — BIET (2023 — 2027)</p>
+            </section>
+
+            <section style="margin-top:12px">
+              <h3>Skills</h3>
+              <div class="skills" aria-label="Skills list">
+                <div class="skill">HTML & CSS</div>
+                <div class="skill">JavaScript (ES6+)</div>
+                <div class="skill">React / Redux</div>
+                <div class="skill">Node.js / Express</div>
+                <div class="skill">Git & CI</div>
+                <div class="skill">Testing</div>
+              </div>
+            </section>
+
+            <section style="margin-top:12px">
+              <h3>Projects</h3>
+              <div class="job" style="border:none;padding:8px 0">
+                <strong>Routing Visualizer</strong>
+                <div class="muted small">A web app to visualize pathfinding algorithms (React + Canvas)</div>
+              </div>
+              <div class="job" style="border:none;padding:8px 0">
+                <strong>Resume Site (this)</strong>
+                <div class="muted small">Single-file, responsive resume & biodata implemented with vanilla JS & CSS.</div>
+              </div>
+            </section>
+
+          </div>
+        </section>
+
+        <!-- BIODATA -->
+        <section id="biodata" class="page" aria-labelledby="biodataHeading">
+          <div class="card biodata" role="region" aria-label="Biodata">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <h2 id="biodataHeading" style="margin:0">Biodata</h2>
+                <p class="muted">Printable biodata — personal details and academic record.</p>
+              </div>
+              <div>
+                <button class="btn" id="printBiodata">Print Biodata</button>
+                <button class="btn ghost" id="downloadVCard">Download vCard</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+              <div style="flex:0 0 220px">
+                <!-- Replaced img with div (no image tag) -->
+                <div id="profileImg" class="avatar-lg" aria-label="profile"></div>
+                <p class="center" style="margin:6px 0"><strong id="nameCard">Syed Usaid</strong></p>
+                <p class="center muted small" id="locationCard">Toranagallu, Karnataka</p>
+              </div>
+
+              <div style="flex:1;min-width:220px">
+                <h3 style="margin-bottom:6px">Personal Details</h3>
+                <table class="table" aria-label="Personal details">
+                  <tbody>
+                    <tr><td>Father's Name</td><td id="father">MD Shahzad</td></tr>
+                    <tr><td>Mother's Name</td><td id="mother">Rashida Shahzad</td></tr>
+                    <tr><td>DOB</td><td id="dob">20/09/2003</td></tr>
+                    <tr><td>Gender</td><td id="gender">Male</td></tr>
+                    <tr><td>Nationality</td><td id="nationality">Indian</td></tr>
+                    <tr><td>Marital Status</td><td id="marital">Single</td></tr>
+                  </tbody>
+                </table>
+
+                <h3 style="margin-top:12px">Academic Details</h3>
+                <table class="table" aria-label="Academic details">
+                  <tbody>
+                    <tr><td>Highest Qualification</td><td id="hq">B.E</td></tr>
+                    <tr><td>University</td><td id="uni">BIET</td></tr>
+                    <tr><td>Year of Passing</td><td id="yop">2027</td></tr>
+                    <tr><td>Percentage / CGPA</td><td id="cgpa">9 / 10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="small muted">
+              <strong>Declaration:</strong> I hereby declare that the above information is true to the best of my knowledge and belief.
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- right: sidebar -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="card" style="text-align:center">
+          <!-- Replaced img with div (no image tag) -->
+          <div id="sidebarAvatar" class="avatar-lg" aria-label="profile preview"></div>
+          <p style="margin:8px 0 2px 0"><strong id="nameSidebar">Syed Usaid</strong></p>
+          <p class="muted small" id="roleSidebar">Frontend Developer</p>
+
+          <ul class="info-list" style="margin-top:12px">
+            <li>Email: <span id="email">usaidsyed03@gmail.com</span></li>
+            <li>Phone: <span id="phone">7978645890</span></li>
+            <li>Location: <span id="location">Toranagallu, Karnataka</span></li>
+            <li><a href="#" id="githubLink" class="small">GitHub / Portfolio</a></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px 0">Quick skills</h4>
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JS</div>
+            <div class="skill">React</div>
+            <div class="skill">Node</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer style="text-align:center;margin-top:18px;color:var(--muted);font-size:13px">
+      © <span id="year"></span> Syed Usaid — Built with care
+    </footer>
+  </div>
+
+  <script>
+    // --- Basic state & helpers ---
+    const byId = id => document.getElementById(id);
+    const qs = s => document.querySelector(s);
+    const setActive = pageId => {
+      document.querySelectorAll('section.page').forEach(s => s.classList.remove('active'));
+      const page = byId(pageId);
+      if(page) page.classList.add('active');
+      // nav active
+      document.querySelectorAll('nav.main a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector('nav.main a[href="#' + pageId + '"]');
+      if(link) link.classList.add('active');
+      // set focus for accessibility
+      const heading = page.querySelector('h2, h3');
+      if(heading) heading.tabIndex = -1, heading.focus({preventScroll:true});
+      history.replaceState(null, '', '#' + pageId);
+    };
+
+    // initialize name/date values
+    (function initDefaults(){
+      const name = 'Syed Usaid';
+      const email = 'usaidsyed03@gmail.com';
+      const location = 'Toranagallu, Karnataka';
+
+      byId('nameText').textContent = name;
+      byId('nameInline').textContent = name;
+      byId('nameCard').textContent = name;
+      byId('nameSidebar').textContent = name;
+
+      byId('email').textContent = email;
+      byId('phone').textContent = '7978645890';
+      byId('location').textContent = location;
+      byId('locationCard').textContent = location;
+
+      byId('roleSidebar').textContent = 'Frontend Developer';
+      byId('year').textContent = new Date().getFullYear();
+
+      // Biodata personal / academic details
+      byId('father').textContent = 'MD Shahzad';
+      byId('mother').textContent = 'Rashida Shahzad';
+      byId('dob').textContent = '20/09/2003';
+      byId('hq').textContent = 'B.E';
+      byId('uni').textContent = 'BIET';
+      byId('yop').textContent = '2027';
+      byId('cgpa').textContent = '9 / 10';
+
+      // Set initials for avatars (no images)
+      const initials = name.split(' ')
+        .map(n => n[0])
+        .slice(0,2)
+        .join('')
+        .toUpperCase();
+
+      // small avatar in header
+      byId('avatar').textContent = initials;
+      byId('avatar').style.display = 'flex';
+      byId('avatar').style.alignItems = 'center';
+      byId('avatar').style.justifyContent = 'center';
+      byId('avatar').style.fontWeight = 700;
+      byId('avatar').style.color = '#0f172a';
+
+      // big avatars (biodata + sidebar)
+      const profile = byId('profileImg');
+      const sidebarAvatar = byId('sidebarAvatar');
+      if (profile) profile.textContent = initials;
+      if (sidebarAvatar) sidebarAvatar.textContent = initials;
+    })();
+
+    // --- Navigation (hash based) ---
+    function handleHash() {
+      const hash = location.hash.replace('#','') || 'home';
+      if(!document.getElementById(hash)) { setActive('home'); return; }
+      setActive(hash);
+    }
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('load', () => {
+      handleHash();
+      // attach link handlers for smooth scrolling to sections inside page
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const target = a.getAttribute('href').slice(1);
+          if(document.getElementById(target)) {
+            e.preventDefault();
+            setActive(target);
+          }
+        });
+      });
+    });
+
+    // --- Collapsible job details ---
+    document.querySelectorAll('.collapse').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.target;
+        const el = document.getElementById(id);
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if(!el) return;
+        if(expanded) {
+          el.style.display = 'none';
+          btn.setAttribute('aria-expanded','false');
+          btn.textContent = 'Show details ▾';
+        } else {
+          el.style.display = 'block';
+          btn.setAttribute('aria-expanded','true');
+          btn.textContent = 'Hide details ▴';
+        }
+      });
+    });
+
+    // --- Print / Download handlers ---
+    byId('printBtn').addEventListener('click', () => window.print());
+    byId('printResume').addEventListener('click', () => {
+      location.hash = '#resume'; setTimeout(()=>window.print(), 80);
+    });
+    byId('printBiodata').addEventListener('click', () => {
+      location.hash = '#biodata'; setTimeout(()=>window.print(), 80);
+    });
+
+    // download current rendered HTML (self) as file
+    byId('downloadHTML').addEventListener('click', () => {
+      const doc = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'resume_biodata.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // small UX helpers
+    byId('copyEmail').addEventListener('click', async () => {
+      const email = byId('email').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        alert('Email copied: ' + email);
+      } catch(e) {
+        prompt('Copy this email:', email);
+      }
+    });
+
+    // produce a vCard (simple)
+    byId('downloadVCard').addEventListener('click', () => {
+      const name = byId('nameText').textContent;
+      const email = byId('email').textContent;
+      const tel = byId('phone').textContent;
+      const v = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:' + name,
+        'EMAIL;TYPE=INTERNET:' + email,
+        'TEL;TYPE=CELL:' + tel,
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([v], {type:'text/vcard'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = (name.replace(/\s+/g,'_')||'contact') + '.vcf';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // GitHub / Portfolio link example (update to your link)
+    byId('githubLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.open('https://github.com/your-username', '_blank');
+    });
+
+    // Accessibility: allow keyboard navigation for nav
+    document.querySelectorAll('nav.main a').forEach(a => a.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); }
+    }));
+  </script>
+</body>
+</html>
